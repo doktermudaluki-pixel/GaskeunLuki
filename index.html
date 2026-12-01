@@ -699,27 +699,38 @@
         </details>
       </div>
 
-      <div class="mt-10 grid gap-5 md:grid-cols-2">
-        <article class="rounded-2xl p-6 border-2 border-lilac" style="background:#D4C3DE">
-          <div class="aspect-video max-w-full rounded-xl bg-white/50 border-2 border-dashed border-plum/40 grid place-items-center">
-            <span class="grid place-items-center w-16 h-16 rounded-full bg-plum text-white"><i data-lucide="circle-play" class="w-9 h-9"></i></span>
+      <div class="mt-12" id="media-edukasi">
+        <h3 class="text-2xl font-extrabold">Video &amp; Leaflet GASKEUN</h3>
+        <p class="mt-1">Tonton videonya langsung di sini, atau buka leaflet untuk dibaca dan dibagikan ke keluarga.</p>
+      </div>
+      <div class="mt-5 grid gap-5 md:grid-cols-2 items-start">
+        <article class="rounded-2xl p-5 sm:p-6 border-2 border-lilac min-w-0" style="background:#D4C3DE">
+          <div class="aspect-video w-full max-w-full rounded-xl overflow-hidden bg-pine border-2 border-plum/30">
+            <iframe class="w-full h-full rounded-xl block" src="https://drive.google.com/file/d/1LLSOw_KdOpnfmRqU5hK_V48rJ_OPWoMz/preview" title="Video Edukasi PGK GASKEUN" allow="autoplay; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
           <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-xl font-extrabold">Video Edukasi PGK</h3>
-            <span class="badge badge-plum">Segera Hadir (Coming Soon)</span>
+            <h4 class="text-xl font-extrabold text-pine">Video Edukasi PGK</h4>
+            <span class="badge badge-plum"><i data-lucide="circle-play"></i>Tonton sekarang</span>
           </div>
-          <p class="mt-2 text-pine">Video singkat tentang cara menjaga ginjal dan alur pemeriksaan CKG di puskesmas.</p>
+          <p class="mt-2 text-pine">Video edukasi dari tim GASKEUN tentang penyakit ginjal kronis dan pentingnya skrining sejak dini.</p>
+          <a class="btn btn-outline btn-sm mt-4" href="https://drive.google.com/file/d/1LLSOw_KdOpnfmRqU5hK_V48rJ_OPWoMz/view" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Video tidak tampil? Buka di Google Drive</a>
         </article>
-        <article class="rounded-2xl p-6 border-2 border-lilac" style="background:#F8F6F1">
-          <div class="aspect-video max-w-full rounded-xl bg-white border-2 border-dashed border-lilac grid place-items-center">
-            <span class="grid place-items-center w-16 h-16 rounded-full bg-lilac text-plum"><i data-lucide="file-text" class="w-9 h-9"></i></span>
+        <article class="rounded-2xl p-5 sm:p-6 border-2 border-lilac min-w-0" style="background:#F8F6F1">
+          <div class="aspect-video w-full max-w-full rounded-xl bg-white border-2 border-lilac grid place-items-center">
+            <div class="grid justify-items-center gap-3 text-center px-4">
+              <span class="grid place-items-center w-16 h-16 rounded-full bg-lilac text-plum"><i data-lucide="file-text" class="w-9 h-9"></i></span>
+              <span class="font-extrabold text-pine">Leaflet PGK GASKEUN</span>
+              <span class="text-sm" style="color:var(--muted)">PDF · dibuka di Google Drive</span>
+            </div>
           </div>
           <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-xl font-extrabold">Leaflet Digital GASKEUN</h3>
-            <span class="badge badge-plum">Segera Hadir (Coming Soon)</span>
+            <h4 class="text-xl font-extrabold text-pine">Leaflet Digital GASKEUN</h4>
+            <span class="badge badge-plum"><i data-lucide="file-text"></i>PDF</span>
           </div>
-          <p class="mt-2 text-pine">Leaflet yang bisa dibagikan ke grup keluarga: faktor risiko PGK, jadwal CKG, dan tips ginjal sehat.</p>
+          <p class="mt-2 text-pine">Apa itu PGK, faktor risiko, gejala yang perlu diwaspadai, dan cara menjaga ginjal tetap sehat. Cocok dibagikan ke grup keluarga.</p>
+          <a class="btn btn-primary btn-lg w-full mt-5" href="https://drive.google.com/file/d/1idgdhVis79e3rkx3O02zAdvK06odRUim/view?usp=sharing" target="_blank" rel="noopener"><i data-lucide="download"></i>Lihat &amp; Unduh Leaflet (PDF)</a>
         </article>
+      </div>
       </div>
     </div>
   </section>
@@ -909,10 +920,11 @@
           <h2 class="flex items-center gap-2 text-xl font-extrabold"><i data-lucide="file-spreadsheet" class="w-6 h-6 text-plum"></i>Sinkronisasi Google Sheets</h2>
           <div class="field"><label for="set-gas">URL Google Apps Script (Web App)</label>
             <input id="set-gas" class="input" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec">
-            <span class="hint">Opsional. Jika diisi, setiap pasien yang disimpan otomatis dikirim ke spreadsheet puskesmas.</span><p class="err" id="set-gas-err" hidden></p></div>
+            <span class="hint">URL bawaan Puskesmas sudah terpasang di semua perangkat, jadi setiap pasien yang disimpan otomatis dikirim ke spreadsheet. Ganti hanya bila Web App di-deploy ulang dengan URL baru.</span><p class="err" id="set-gas-err" hidden></p></div>
           <div class="flex flex-wrap gap-3">
             <button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Simpan URL</button>
             <button type="button" id="set-gas-test" class="btn btn-outline"><i data-lucide="plug-zap"></i>Tes Koneksi</button>
+            <button type="button" id="set-gas-default" class="btn btn-outline"><i data-lucide="rotate-ccw"></i>Pakai URL bawaan</button>
           </div>
           <p id="set-gas-status" class="text-[.95rem] font-semibold" aria-live="polite"></p>
           <details class="rounded-2xl border border-lilac bg-lilac-soft">
@@ -1070,6 +1082,7 @@
   var STAFF_PIN = '1234';
   var K = { hyd: 'gaskeun.hidrasi.v1', set: 'gaskeun.pengaturan.v1', pat: 'gaskeun.register.v1', sesi: 'gaskeun.sesiStaf.v1', portal: 'gaskeun.portal.v1' };
   var DEFAULT_ADMIN = '6281234567890';
+  var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyeLxiZf8kXnpZm2OztAApydjUffcaT0OeIv9ViHh1iIczK7vEbDS1YaT5ZgIgqU7NX/exec';
   var DEFAULT_TEMPLATE =
     "Assalamu'alaikum Bapak/Ibu {nama},\n\n" +
     "Salam sehat dari Tim GASKEUN Puskesmas Lubuk Kilangan.\n\n" +
@@ -1218,7 +1231,9 @@
   /* =========================================================
      DATA: pengaturan & register
      ========================================================= */
-  var settings = Object.assign({ adminWa: DEFAULT_ADMIN, communityUrl: '', gasUrl: '', template: DEFAULT_TEMPLATE, labTemplate: DEFAULT_LAB_TEMPLATE, broadcast: null, bc: {} }, sget(K.set, {}) || {});
+  var settings = Object.assign({ adminWa: DEFAULT_ADMIN, communityUrl: '', gasUrl: DEFAULT_GAS_URL, template: DEFAULT_TEMPLATE, labTemplate: DEFAULT_LAB_TEMPLATE, broadcast: null, bc: {} }, sget(K.set, {}) || {});
+  // URL bawaan selalu dipakai bila perangkat belum punya URL sendiri (termasuk data pengaturan lama yang kosong)
+  if (!settings.gasUrl) settings.gasUrl = DEFAULT_GAS_URL;
   function saveSettings() { sset(K.set, settings); }
 
   function newId() { return 'GSK-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); }
@@ -2051,8 +2066,8 @@
   function renderGasStatus(msg, tone) {
     var el = $('#set-gas-status');
     if (msg) { el.textContent = msg; el.style.color = tone === 'bad' ? 'var(--danger)' : 'var(--moss)'; return; }
-    el.textContent = settings.gasUrl ? 'Tersimpan. Pasien baru akan dikirim otomatis.' : 'Belum diatur. Data hanya tersimpan di perangkat ini.';
-    el.style.color = settings.gasUrl ? 'var(--moss)' : 'var(--muted)';
+    el.textContent = settings.gasUrl === DEFAULT_GAS_URL ? 'Terhubung ke URL bawaan GASKEUN. Pasien baru otomatis dikirim ke Google Sheets.' : 'Memakai URL khusus di perangkat ini. Pasien baru otomatis dikirim ke URL tersebut.';
+    el.style.color = 'var(--moss)';
   }
 
   $('#set-wa-form').addEventListener('submit', function (e) {
@@ -2073,13 +2088,19 @@
     var el = $('#set-gas'), url = el.value.trim();
     if (url && !/^https:\/\/\S+$/i.test(url)) { setErr('set-gas-err', 'URL harus diawali https://script.google.com/macros/s/…/exec', el); return; }
     setErr('set-gas-err', '', el);
-    settings.gasUrl = url; saveSettings(); applySettings(); renderGasStatus();
-    if (url && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(url)) toast('Tersimpan. Periksa lagi: URL Web App biasanya berakhiran /exec.', { warn: true });
-    else toast(url ? 'URL Google Apps Script tersimpan.' : 'Sinkronisasi Google Sheets dimatikan.');
+    if (!url) url = DEFAULT_GAS_URL;
+    settings.gasUrl = url; saveSettings(); el.value = url; applySettings(); renderGasStatus();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(url)) toast('Tersimpan. Periksa lagi: URL Web App biasanya berakhiran /exec.', { warn: true });
+    else toast(url === DEFAULT_GAS_URL ? 'Memakai URL Google Apps Script bawaan GASKEUN.' : 'URL Google Apps Script tersimpan.');
+  });
+  $('#set-gas-default').addEventListener('click', function () {
+    $('#set-gas').value = DEFAULT_GAS_URL; setErr('set-gas-err', '', $('#set-gas'));
+    settings.gasUrl = DEFAULT_GAS_URL; saveSettings(); applySettings(); renderGasStatus();
+    toast('Kembali memakai URL Google Apps Script bawaan GASKEUN.');
   });
   $('#set-gas-test').addEventListener('click', function () {
-    var url = $('#set-gas').value.trim();
-    if (!url) { renderGasStatus('Isi URL terlebih dahulu.', 'bad'); return; }
+    var url = $('#set-gas').value.trim() || DEFAULT_GAS_URL;
+    $('#set-gas').value = url;
     if (url !== settings.gasUrl) { settings.gasUrl = url; saveSettings(); applySettings(); }
     renderGasStatus('Menghubungi Google Apps Script…');
     postToSheets({ type: 'test', sentAt: new Date().toISOString() }).then(function () {
